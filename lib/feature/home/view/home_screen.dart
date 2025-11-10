@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:untitled7/feature/home/state/get_categories_state.dart';
 
+import '../../image_picker/view/image_picker_screen.dart';
 import '../cubit/get_categories_cubit.dart';
 
 class HomeScreen extends StatefulWidget {
@@ -69,6 +70,17 @@ class _HomeScreenState extends State<HomeScreen> {
             return Center(child: Text("Api didnt called"));
           },
         ),
+      ),
+      floatingActionButton: FloatingActionButton(
+        onPressed: () {
+          Navigator.push(
+            context,
+            MaterialPageRoute(
+              builder: (context) => const ImagePickerScreen(),
+            ),
+          );
+        },
+        child: const Icon(Icons.add),
       ),
     );
   }
